@@ -13,3 +13,4 @@ This inspection affects only models that extends the `Eloquent\Model` class, dir
 * Check for columns annotations from model instance references (eg. `$user->name`);
 * Check for `created_at` and `updated_at` when the property `$timestamps = true`;
 * Check for `deleted_at` column when using the `SoftDeletes` trait;
+* **Quick-fix available**;
