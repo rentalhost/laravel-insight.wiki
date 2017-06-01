@@ -14,3 +14,15 @@ This inspection affects only models that extends the `Eloquent\Model` class, dir
 * Check for `created_at` and `updated_at` when the property `$timestamps = true`;
 * Check for `deleted_at` column when using the `SoftDeletes` trait;
 * **Quick-fix available**;
+
+## Auto type-guessing
+
+From **0.2.0 release**, this inspection will try to guess the type based on some conditions:
+
+* For `id` (or `$primaryKey`) column, always will be `int` (except if other type defined on `$keyType`);
+* For any column suffixed `_id` consider as `int`;
+* For any column suffixed `_at` consider as `\Carbon\Carbon`;
+* For accessors, try to guess from the return type;
+* For mutators, try to guess from accessor return type, if it exists;
+* For any column declared on `$casts` property, consider the cast type (eg. `=> "int"`, then `int`, see supported casts at [Laravel docs](https://laravel.com/docs/5.4/eloquent-mutators#attribute-casting));
+* For any other case, will consider `mixed`;
