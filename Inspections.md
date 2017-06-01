@@ -1,4 +1,4 @@
-# Property without annotation
+# Column not annotated
 
 This inspection tells that you should declares the `@property` annotation on class that refers to each database columns. It is useful to determine the column type, getting a better IDE code support.
 
