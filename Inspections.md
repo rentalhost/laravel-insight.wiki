@@ -4,6 +4,11 @@ This inspection tells that you should declares the `@property` annotation on cla
 
 This inspection affects only models that extends the `Eloquent\Model` class, direct or indirectly.
 
+```php
+$user = new User;
+$user->name; // <-- should annotate @property $name if still not do
+```
+
 ## Features
 
 * Check for `id` column annotation;
@@ -31,4 +36,12 @@ From **0.2.0 release**, this inspection will try to guess the type based on some
 
 This inspection tells that you should declares the `@property` annotation on class that refers to each `Fluent` properties. It is useful to get a better IDE code support.
 
-This inspection affects only instances that extends the `Fluent` class, direct or indirectly.
+This inspection affects only instances that extends the `Fluent` class *indirectly* (see examples below).
+
+```php
+$data = new \MyNamespace\MyFluentChild;
+$data->value; // <-- should annotate @property $value if still not do
+
+$data = new \Fluent;
+$data->value; // <-- nothing
+```
