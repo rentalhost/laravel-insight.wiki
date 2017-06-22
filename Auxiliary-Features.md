@@ -1,4 +1,4 @@
-# Query Scopes
+# Eloquent: Query Scopes support
 
 **Laravel Insight** can provides some auxiliary features to work with the concept of [query scopes](https://laravel.com/docs/5.4/eloquent#query-scopes) implemented by Laravel Framework.
 
