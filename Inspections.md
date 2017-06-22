@@ -51,6 +51,6 @@ $data->value; // <-- nothing
 This inspection tells that you should not instantiate a `Fluent` instance directly. You should create a child class to make possible customize it (as annotating it with `@property`).
 
 ```php
-$data = new \Fluent;                    // <-- not acceptable: should not be instantiated directly
+$data = new \Fluent;                    // <-- invalid: should not be instantiated directly
 $data = new \MyNamespace\MyFluentChild; // <-- acceptable
 ```
