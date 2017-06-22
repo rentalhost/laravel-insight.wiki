@@ -16,7 +16,9 @@ It recognizes only scopes declared inside a child of `Eloquent\Model`.
 
 # Blade: folding support
 
-Laravel have your own template engine, called [Blade](https://laravel.com/docs/master/blade). It offer some statements that have start and end, as `@if` and `@endif`. Unfortunatelly, PhpStorm have none native support to folding that. So now you can do that.
+Laravel have your own template engine, called [Blade](https://laravel.com/docs/master/blade). It offer some statements that have start and end, as `@if` and `@endif`. Unfortunatelly, PhpStorm have no native support to folding that. But now it is possible.
+
+![image](https://user-images.githubusercontent.com/421851/27433046-3ece9396-5729-11e7-8d50-4fc22445abf2.png)
 
 ## Features
 
