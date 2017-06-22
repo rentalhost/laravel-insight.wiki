@@ -1,4 +1,4 @@
-# Column without annotation
+# Eloquent: column without annotation
 
 This inspection tells that you should declares the `@property` annotation on class that refers to each database columns. It is useful to determine the column type, getting a better IDE code support.
 
@@ -26,3 +26,9 @@ From **0.2.0 release**, this inspection will try to guess the type based on some
 * For mutators, try to guess from accessor return type, if it exists;
 * For any column declared on `$casts` property, consider the cast type (eg. `=> "int"`, then `int`, see supported casts at [Laravel docs](https://laravel.com/docs/5.4/eloquent-mutators#attribute-casting));
 * For any other case, will consider `mixed`;
+
+# Fluent: property without annotation
+
+This inspection tells that you should declares the `@property` annotation on class that refers to each `Fluent` properties. It is useful to get a better IDE code support.
+
+This inspection affects only instances that extends the `Fluent` class, direct or indirectly.
