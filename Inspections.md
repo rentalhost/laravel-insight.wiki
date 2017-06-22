@@ -48,9 +48,24 @@ $data->value; // <-- nothing
 
 # Fluent: should not be instantiated directly
 
-This inspection tells that you should not instantiate a `Fluent` instance directly. You should create a child class to make possible customize it (as annotating it with `@property`).
+This inspection tells that you should not instantiate a `Fluent` instance directly. You should create a child class to make possible customize it (as annotating it with `@property`). It is useful to get a better IDE code support.
 
 ```php
 $data = new \Fluent;            // <-- invalid: should not be instantiated directly
 $data = new \App\MyFluentChild; // <-- acceptable
 ```
+
+# Fluent: should not be used as type directly
+
+This inspection tells that you are using `Fluent` as type, and is recommended that you return a `Fluent` class child instead. It is useful to get a better IDE code support.
+
+```php
+function getFluent(): \Fluent;            // <-- invalid: should not be used as type directly
+function getFluent(): \App\MyFluentChild; // <-- acceptable
+```
+
+## Features
+
+* Identify `Fluent` usage as parameter type for functions or methods (eg. `Fluent $fluent`);
+* Identify `Fluent` usage as return type for functions or methods (eg. `function get(): Fluent`);
+* Identify `Fluent` usage as phpdoc type (eg. `@property Fluent $fluent`);
