@@ -39,7 +39,7 @@ This inspection tells that you should declares the `@property` annotation on cla
 This inspection affects only instances that extends the `Fluent` class *indirectly* (see examples below).
 
 ```php
-$data = new \MyNamespace\MyFluentChild;
+$data = new \App\MyFluentChild;
 $data->value; // <-- should annotate @property $value if still not do
 
 $data = new \Fluent;
@@ -51,6 +51,6 @@ $data->value; // <-- nothing
 This inspection tells that you should not instantiate a `Fluent` instance directly. You should create a child class to make possible customize it (as annotating it with `@property`).
 
 ```php
-$data = new \Fluent;                    // <-- invalid: should not be instantiated directly
-$data = new \MyNamespace\MyFluentChild; // <-- acceptable
+$data = new \Fluent;            // <-- invalid: should not be instantiated directly
+$data = new \App\MyFluentChild; // <-- acceptable
 ```
