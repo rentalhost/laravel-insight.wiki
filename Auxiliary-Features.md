@@ -18,18 +18,11 @@ It recognizes only scopes declared inside a child of `Eloquent\Model`.
 
 Laravel have your own template engine, called [Blade](https://laravel.com/docs/master/blade). It offer some statements that have start and end, as `@if` and `@endif`. Unfortunatelly, PhpStorm have no native support to folding that. But now it is possible.
 
+> **Important:** the last PhpStorm EAP now supports some statements natively. As in `0.3.2`, this plugin still will handle the following statements: `@else`, `@isset`, `@empty`, `@for`, `@foreach`, `@while`, `@section`, `@component`, `@slot`, `@verbatim`, `@php` and `@push`.
+
 ![image](https://user-images.githubusercontent.com/421851/27433046-3ece9396-5729-11e7-8d50-4fc22445abf2.png)
 
 ## Features
 
  * Support basically all foldable statements allowed on Blade (eg. `@if`, `@for`, `@while`, so on);
  * Support continuous statements types (eg. fold from `@if` to `@else`, then from `@else` to `@endif`);
- * Support to multiline Blade comments (eg. `{{-- multi \n line --}}`).
-
-## Caveats
-
-Due to PhpStorm Blade plugin limitation ([see WI-36875](https://youtrack.jetbrains.com/issue/WI-36875)), it should not works to the next statements:
-
- * `@php` to `@endphp`;
- * `@push` to `@endpush`;
- * `@hassection`;
