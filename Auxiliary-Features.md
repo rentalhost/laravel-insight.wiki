@@ -26,3 +26,4 @@ Laravel have your own template engine, called [Blade](https://laravel.com/docs/m
 
  * Support basically all foldable statements allowed on Blade (eg. `@if`, `@for`, `@while`, so on);
  * Support continuous statements types (eg. fold from `@if` to `@else`, then from `@else` to `@endif`);
+ * Support to multiline Blade comments (eg. `{{-- multi \n line --}}`) (FR [#WI-39264](https://youtrack.jetbrains.com/issue/WI-39264)).
